@@ -1,0 +1,63 @@
+数据：MNIST 60000/10000；验证 5000，测试 10000，训练池 55000（固定划分、嵌套子集）
+
+=== A 主对比：3 模型 × 5 种子 × 15 epochs @ 55000 ===
+[ 1/54] main     softmax             seed=20261209 n=55000 ep=15 acc=0.9255 gap=0.0070 params=    7850 t=8.2s
+[ 2/54] main     softmax             seed=20261210 n=55000 ep=15 acc=0.9207 gap=0.0099 params=    7850 t=5.7s
+[ 3/54] main     softmax             seed=20261211 n=55000 ep=15 acc=0.9242 gap=0.0091 params=    7850 t=5.6s
+[ 4/54] main     softmax             seed=20261212 n=55000 ep=15 acc=0.9223 gap=0.0116 params=    7850 t=5.8s
+[ 5/54] main     softmax             seed=20261213 n=55000 ep=15 acc=0.9260 gap=0.0087 params=    7850 t=6.0s
+[ 6/54] main     mlp                 seed=20261209 n=55000 ep=15 acc=0.9755 gap=0.0216 params=  101770 t=10.1s
+[ 7/54] main     mlp                 seed=20261210 n=55000 ep=15 acc=0.9772 gap=0.0203 params=  101770 t=10.7s
+[ 8/54] main     mlp                 seed=20261211 n=55000 ep=15 acc=0.9776 gap=0.0208 params=  101770 t=10.4s
+[ 9/54] main     mlp                 seed=20261212 n=55000 ep=15 acc=0.9761 gap=0.0206 params=  101770 t=9.9s
+[10/54] main     mlp                 seed=20261213 n=55000 ep=15 acc=0.9772 gap=0.0198 params=  101770 t=10.8s
+[11/54] main     cnn                 seed=20261209 n=55000 ep=15 acc=0.9891 gap=0.0098 params=  206922 t=113.5s
+[12/54] main     cnn                 seed=20261210 n=55000 ep=15 acc=0.9878 gap=0.0070 params=  206922 t=112.0s
+[13/54] main     cnn                 seed=20261211 n=55000 ep=15 acc=0.9910 gap=0.0075 params=  206922 t=112.3s
+[14/54] main     cnn                 seed=20261212 n=55000 ep=15 acc=0.9891 gap=0.0093 params=  206922 t=118.3s
+[15/54] main     cnn                 seed=20261213 n=55000 ep=15 acc=0.9862 gap=0.0100 params=  206922 t=116.8s
+
+=== B 消融：8 变体 × 3 种子 × 12 epochs @ 10000 ===
+[16/54] ablation cnn_base    参照      seed=20261209 n=10000 ep=12 acc=0.9789 gap=0.0163 params=  206922 t=23.8s
+[17/54] ablation cnn_base    参照      seed=20261210 n=10000 ep=12 acc=0.9794 gap=0.0187 params=  206922 t=23.3s
+[18/54] ablation cnn_base    参照      seed=20261211 n=10000 ep=12 acc=0.9823 gap=0.0164 params=  206922 t=23.4s
+[19/54] ablation cnn_1conv   结构      seed=20261209 n=10000 ep=12 acc=0.9673 gap=0.0278 params=  402986 t=17.2s
+[20/54] ablation cnn_1conv   结构      seed=20261210 n=10000 ep=12 acc=0.9714 gap=0.0270 params=  402986 t=17.9s
+[21/54] ablation cnn_1conv   结构      seed=20261211 n=10000 ep=12 acc=0.9707 gap=0.0280 params=  402986 t=17.5s
+[22/54] ablation cnn_nofc    结构      seed=20261209 n=10000 ep=12 acc=0.9812 gap=0.0138 params=   20490 t=22.6s
+[23/54] ablation cnn_nofc    结构      seed=20261210 n=10000 ep=12 acc=0.9814 gap=0.0140 params=   20490 t=23.7s
+[24/54] ablation cnn_nofc    结构      seed=20261211 n=10000 ep=12 acc=0.9795 gap=0.0137 params=   20490 t=25.3s
+[25/54] ablation cnn_halfch  结构      seed=20261209 n=10000 ep=12 acc=0.9791 gap=0.0139 params=  103018 t=12.1s
+[26/54] ablation cnn_halfch  结构      seed=20261210 n=10000 ep=12 acc=0.9790 gap=0.0155 params=  103018 t=12.6s
+[27/54] ablation cnn_halfch  结构      seed=20261211 n=10000 ep=12 acc=0.9781 gap=0.0143 params=  103018 t=13.0s
+[28/54] ablation cnn_nopool  结构      seed=20261209 n=10000 ep=12 acc=0.9760 gap=0.0240 params= 3217482 t=70.0s
+[29/54] ablation cnn_nopool  结构      seed=20261210 n=10000 ep=12 acc=0.9801 gap=0.0199 params= 3217482 t=75.6s
+[30/54] ablation cnn_nopool  结构      seed=20261211 n=10000 ep=12 acc=0.9777 gap=0.0223 params= 3217482 t=70.2s
+[31/54] ablation cnn_dropout 策略      seed=20261209 n=10000 ep=12 acc=0.9815 gap=0.0114 params=  206922 t=26.1s
+[32/54] ablation cnn_dropout 策略      seed=20261210 n=10000 ep=12 acc=0.9816 gap=0.0119 params=  206922 t=30.4s
+[33/54] ablation cnn_dropout 策略      seed=20261211 n=10000 ep=12 acc=0.9826 gap=0.0117 params=  206922 t=26.1s
+[34/54] ablation cnn_wd      策略      seed=20261209 n=10000 ep=12 acc=0.9791 gap=0.0166 params=  206922 t=27.0s
+[35/54] ablation cnn_wd      策略      seed=20261210 n=10000 ep=12 acc=0.9803 gap=0.0166 params=  206922 t=24.9s
+[36/54] ablation cnn_wd      策略      seed=20261211 n=10000 ep=12 acc=0.9813 gap=0.0169 params=  206922 t=24.7s
+[37/54] ablation cnn_aug     策略      seed=20261209 n=10000 ep=12 acc=0.9815 gap=0.0092 params=  206922 t=25.3s
+[38/54] ablation cnn_aug     策略      seed=20261210 n=10000 ep=12 acc=0.9849 gap=0.0106 params=  206922 t=27.9s
+[39/54] ablation cnn_aug     策略      seed=20261211 n=10000 ep=12 acc=0.9822 gap=0.0078 params=  206922 t=31.5s
+
+=== C 数据量：5 规模 × 3 模型 × 12 epochs ===
+[40/54] curve    softmax     n=2000  seed=20261209 n=2000  ep=12 acc=0.8959 gap=0.0336 params=    7850 t=0.4s
+[41/54] curve    mlp         n=2000  seed=20261209 n=2000  ep=12 acc=0.9135 gap=0.0705 params=  101770 t=0.7s
+[42/54] curve    cnn         n=2000  seed=20261209 n=2000  ep=12 acc=0.9454 gap=0.0296 params=  206922 t=13.2s
+[43/54] curve    softmax     n=5000  seed=20261209 n=5000  ep=12 acc=0.9088 gap=0.0274 params=    7850 t=0.5s
+[44/54] curve    mlp         n=5000  seed=20261209 n=5000  ep=12 acc=0.9347 gap=0.0523 params=  101770 t=1.0s
+[45/54] curve    cnn         n=5000  seed=20261209 n=5000  ep=12 acc=0.9741 gap=0.0215 params=  206922 t=18.4s
+[46/54] curve    softmax     n=10000 seed=20261209 n=10000 ep=12 acc=0.9165 gap=0.0151 params=    7850 t=1.0s
+[47/54] curve    mlp         n=10000 seed=20261209 n=10000 ep=12 acc=0.9538 gap=0.0392 params=  101770 t=1.9s
+[48/54] curve    cnn         n=10000 seed=20261209 n=10000 ep=12 acc=0.9789 gap=0.0163 params=  206922 t=26.6s
+[49/54] curve    softmax     n=20000 seed=20261209 n=20000 ep=12 acc=0.9223 gap=0.0089 params=    7850 t=1.7s
+[50/54] curve    mlp         n=20000 seed=20261209 n=20000 ep=12 acc=0.9708 gap=0.0270 params=  101770 t=3.3s
+[51/54] curve    cnn         n=20000 seed=20261209 n=20000 ep=12 acc=0.9845 gap=0.0132 params=  206922 t=46.8s
+[52/54] curve    softmax     n=55000 seed=20261209 n=55000 ep=12 acc=0.9242 gap=0.0078 params=    7850 t=5.2s
+[53/54] curve    mlp         n=55000 seed=20261209 n=55000 ep=12 acc=0.9780 gap=0.0185 params=  101770 t=11.7s
+[54/54] curve    cnn         n=55000 seed=20261209 n=55000 ep=12 acc=0.9881 gap=0.0100 params=  206922 t=91.0s
+
+全部完成：54 次真实训练，耗时 1573.8s

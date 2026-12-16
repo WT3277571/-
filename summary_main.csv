@@ -1,0 +1,4 @@
+﻿model,n_runs,test_acc_mean,test_acc_std,train_acc_mean,val_acc_mean,train_test_gap,macro_precision,macro_recall,macro_f1,params,mean_train_time_s,mean_epoch_time_s,mean_converge_epoch,inference_ms
+softmax,5,0.9237,0.0022,0.9330,0.9168,0.0092,0.9232,0.9225,0.9226,7850,5.67,0.378,3.0,4.8
+mlp,5,0.9767,0.0009,0.9973,0.9763,0.0206,0.9767,0.9765,0.9765,101770,10.31,0.687,5.2,10.0
+cnn,5,0.9886,0.0018,0.9974,0.9871,0.0087,0.9887,0.9885,0.9885,206922,111.42,7.428,3.2,454.3

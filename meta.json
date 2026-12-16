@@ -1,0 +1,84 @@
+{
+  "title": "手写数字识别：Softmax 回归 / MLP / CNN 三种模型的对比与错分分析",
+  "data": {
+    "name": "MNIST handwritten digits",
+    "source_url": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+    "original_split": "60000 train / 10000 test, 28x28 grayscale, 10 classes",
+    "used_val": 5000,
+    "used_test": 10000,
+    "train_pool": 55000,
+    "normalization": "(x/255 - 0.1307) / 0.3081",
+    "split_note": "固定种子打乱后末 5000 张为验证集；各实验取训练池固定前缀，构成嵌套子集"
+  },
+  "environment": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "python": "3.13.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "device": "CPU",
+    "torch_num_threads": 10
+  },
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.001,
+    "batch_size": 128
+  },
+  "groups": {
+    "main": {
+      "models": [
+        "softmax",
+        "mlp",
+        "cnn"
+      ],
+      "seeds": [
+        20261209,
+        20261210,
+        20261211,
+        20261212,
+        20261213
+      ],
+      "epochs": 15,
+      "n_train": 55000,
+      "runs": 15
+    },
+    "ablation": {
+      "variants": [
+        "cnn_base",
+        "cnn_1conv",
+        "cnn_nofc",
+        "cnn_halfch",
+        "cnn_nopool",
+        "cnn_dropout",
+        "cnn_wd",
+        "cnn_aug"
+      ],
+      "seeds": [
+        20261209,
+        20261210,
+        20261211
+      ],
+      "epochs": 12,
+      "n_train": 10000,
+      "runs": 24
+    },
+    "curve": {
+      "n_train_list": [
+        2000,
+        5000,
+        10000,
+        20000,
+        55000
+      ],
+      "models": [
+        "softmax",
+        "mlp",
+        "cnn"
+      ],
+      "epochs": 12,
+      "seed": 20261209,
+      "runs": 15
+    }
+  },
+  "total_runs": 54,
+  "total_wall_time_s": 1573.8
+}

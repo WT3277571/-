@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 公开数据集：11 MB，按 README 中的命令下载，不纳入版本控制
+data/mnist.npz
+
+# 本地交付物（报告按课程要求通过邮件提交，且首页含个人学号/姓名）
+*.zip
+*.docx
+*.pdf
+
+# 本地工作数据
+.workbuddy/

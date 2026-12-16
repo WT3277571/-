@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "total_runs": 54,
+    "total_wall_time_s": 1573.8,
+    "torch": "2.15.0+cpu",
+    "python": "3.13.14",
+    "os": "Windows-10-10.0.19045-SP0",
+    "n_train": 55000,
+    "n_val": 5000,
+    "n_test": 10000,
+    "train_pool": 55000,
+    "main_epochs": 15,
+    "main_seeds": [
+      20261209,
+      20261210,
+      20261211,
+      20261212,
+      20261213
+    ],
+    "abl_epochs": 12,
+    "abl_n_train": 10000,
+    "abl_seeds": [
+      20261209,
+      20261210,
+      20261211
+    ],
+    "curve_epochs": 12,
+    "batch_size": 128,
+    "lr": 0.001
+  },
+  "main": {
+    "softmax": {
+      "label": "Softmax 回归",
+      "mean_converge_epoch": 3.0,
+      "mean_best_epoch": 12.4,
+      "mean_test_acc": 0.9237,
+      "test_acc_mean": 0.9237,
+      "test_acc_std": 0.0022,
+      "train_acc_mean": 0.933,
+      "val_acc_mean": 0.9168,
+      "gap": 0.0092,
+      "macro_precision": 0.9232,
+      "macro_recall": 0.9225,
+      "macro_f1": 0.9226,
+      "params": 7850,
+      "mean_time_s": 5.67,
+      "mean_epoch_time_s": 0.378,
+      "inference_ms": 4.8
+    },
+    "mlp": {
+      "label": "MLP",
+      "mean_converge_epoch": 5.2,
+      "mean_best_epoch": 10.6,
+      "mean_test_acc": 0.9767,
+      "test_acc_mean": 0.9767,
+      "test_acc_std": 0.0009,
+      "train_acc_mean": 0.9973,
+      "val_acc_mean": 0.9763,
+      "gap": 0.0206,
+      "macro_precision": 0.9767,
+      "macro_recall": 0.9765,
+      "macro_f1": 0.9765,
+      "params": 101770,
+      "mean_time_s": 10.31,
+      "mean_epoch_time_s": 0.687,
+      "inference_ms": 10.0
+    },
+    "cnn": {
+      "label": "CNN",
+      "mean_converge_epoch": 3.2,
+      "mean_best_epoch": 11.6,
+      "mean_test_acc": 0.9886,
+      "test_acc_mean": 0.9886,
+      "test_acc_std": 0.0018,
+      "train_acc_mean": 0.9974,
+      "val_acc_mean": 0.9871,
+      "gap": 0.0087,
+      "macro_precision": 0.9887,
+      "macro_recall": 0.9885,
+      "macro_f1": 0.9885,
+      "params": 206922,
+      "mean_time_s": 111.42,
+      "mean_epoch_time_s": 7.428,
+      "inference_ms": 454.3
+    }
+  },
+  "ablation": {
+    "cnn_base": {
+      "label": "CNN 基线",
+      "kind": "参照",
+      "desc": "2 层卷积 + 池化 + FC128",
+      "test_acc_mean": 0.9802,
+      "test_acc_std": 0.0018,
+      "delta_vs_base": 0.0,
+      "gap": 0.0171,
+      "params": 206922,
+      "mean_time_s": 22.38
+    },
+    "cnn_1conv": {
+      "label": "仅 1 层卷积",
+      "kind": "结构",
+      "desc": "去掉第 2 层卷积，检验网络深度",
+      "test_acc_mean": 0.9698,
+      "test_acc_std": 0.0022,
+      "delta_vs_base": -0.0104,
+      "gap": 0.0276,
+      "params": 402986,
+      "mean_time_s": 16.76
+    },
+    "cnn_nofc": {
+      "label": "去掉 FC 隐层",
+      "kind": "结构",
+      "desc": "卷积特征直接线性分类，检验分类头容量",
+      "test_acc_mean": 0.9807,
+      "test_acc_std": 0.001,
+      "delta_vs_base": 0.0005,
+      "gap": 0.0138,
+      "params": 20490,
+      "mean_time_s": 22.64
+    },
+    "cnn_halfch": {
+      "label": "通道数减半",
+      "kind": "结构",
+      "desc": "卷积通道 16/32 → 8/16，检验宽度",
+      "test_acc_mean": 0.9787,
+      "test_acc_std": 0.0006,
+      "delta_vs_base": -0.0015,
+      "gap": 0.0146,
+      "params": 103018,
+      "mean_time_s": 11.99
+    },
+    "cnn_nopool": {
+      "label": "去掉池化",
+      "kind": "结构",
+      "desc": "不做下采样，检验池化的作用与代价",
+      "test_acc_mean": 0.9779,
+      "test_acc_std": 0.0021,
+      "delta_vs_base": -0.0023,
+      "gap": 0.0221,
+      "params": 3217482,
+      "mean_time_s": 69.68
+    },
+    "cnn_dropout": {
+      "label": "Dropout 0.5",
+      "kind": "策略",
+      "desc": "FC 隐层后加 Dropout，检验正则化",
+      "test_acc_mean": 0.9819,
+      "test_acc_std": 0.0006,
+      "delta_vs_base": 0.0017,
+      "gap": 0.0117,
+      "params": 206922,
+      "mean_time_s": 26.09
+    },
+    "cnn_wd": {
+      "label": "权重衰减 1e-4",
+      "kind": "策略",
+      "desc": "Adam 加 L2 惩罚，检验正则化",
+      "test_acc_mean": 0.9802,
+      "test_acc_std": 0.0011,
+      "delta_vs_base": 0.0,
+      "gap": 0.0167,
+      "params": 206922,
+      "mean_time_s": 24.18
+    },
+    "cnn_aug": {
+      "label": "随机平移增强",
+      "kind": "策略",
+      "desc": "训练时 ±2 像素随机平移，检验数据增强",
+      "test_acc_mean": 0.9829,
+      "test_acc_std": 0.0018,
+      "delta_vs_base": 0.0027,
+      "gap": 0.0092,
+      "params": 206922,
+      "mean_time_s": 26.87
+    }
+  },
+  "curve": {
+    "softmax": [
+      0.8959,
+      0.9088,
+      0.9165,
+      0.9223,
+      0.9242
+    ],
+    "mlp": [
+      0.9135,
+      0.9347,
+      0.9538,
+      0.9708,
+      0.978
+    ],
+    "cnn": [
+      0.9454,
+      0.9741,
+      0.9789,
+      0.9845,
+      0.9881
+    ]
+  },
+  "error_stats": {
+    "cnn_total_errors": 109,
+    "mis_confidence_mean": 0.8138,
+    "mis_conf_gt_09_frac": 0.4587,
+    "mis_conf_lt_05_frac": 0.0367
+  },
+  "gain_cnn_over_softmax": 0.0649,
+  "gain_cnn_over_mlp": 0.0119,
+  "ttest": {
+    "cnn_vs_mlp": {
+      "t": 13.144,
+      "p": 0.00019348
+    },
+    "cnn_vs_softmax": {
+      "t": 48.481,
+      "p": 1.08e-06
+    },
+    "mlp_vs_softmax": {
+      "t": 47.116,
+      "p": 1.21e-06
+    }
+  },
+  "curve_ns": [
+    2000,
+    5000,
+    10000,
+    20000,
+    55000
+  ],
+  "gain_cnn_at_2k": 0.0495,
+  "gain_cnn_at_55k": 0.0639,
+  "gain_cnn_over_mlp_at_2k": 0.0319,
+  "gain_cnn_over_mlp_at_55k": 0.0101,
+  "curve_lift": {
+    "softmax": 0.0283,
+    "mlp": 0.0645,
+    "cnn": 0.0427
+  },
+  "gain_cnn_softmax_series": [
+    0.0495,
+    0.0653,
+    0.0624,
+    0.0622,
+    0.0639
+  ],
+  "ablation_base": 0.9802,
+  "top_confused_pairs": [
+    {
+      "true": 9,
+      "pred": 8,
+      "count": 11
+    },
+    {
+      "true": 5,
+      "pred": 3,
+      "count": 10
+    },
+    {
+      "true": 9,
+      "pred": 7,
+      "count": 8
+    },
+    {
+      "true": 2,
+      "pred": 7,
+      "count": 6
+    },
+    {
+      "true": 9,
+      "pred": 4,
+      "count": 6
+    },
+    {
+      "true": 9,
+      "pred": 5,
+      "count": 6
+    }
+  ],
+  "cnn_total_errors": 109,
+  "per_class_accuracy": {
+    "softmax": [
+      0.9765,
+      0.9841,
+      0.9099,
+      0.9079,
+      0.9073,
+      0.8655,
+      0.9572,
+      0.9426,
+      0.8778,
+      0.9128
+    ],
+    "mlp": [
+      0.9959,
+      0.9903,
+      0.9835,
+      0.9752,
+      0.9807,
+      0.9462,
+      0.9749,
+      0.9698,
+      0.9754,
+      0.9584
+    ],
+    "cnn": [
+      0.9959,
+      0.9965,
+      0.9903,
+      0.996,
+      0.9888,
+      0.9854,
+      0.9875,
+      0.9922,
+      0.9897,
+      0.9673
+    ]
+  }
+}
